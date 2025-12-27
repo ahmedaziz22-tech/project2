@@ -1,0 +1,225 @@
+/* ===== CSS Variables ===== */
+:root {
+    --teal-light: hsl(186, 35%, 85%);
+    --teal-medium: hsl(186, 45%, 70%);
+    --teal-dark: hsl(186, 50%, 45%);
+    --navy: hsl(205, 55%, 25%);
+    --coral: hsl(6, 75%, 60%);
+    --cream: hsl(45, 40%, 95%);
+    --white: hsl(0, 0%, 100%);
+    --shadow-elegant: 0 10px 30px -10px hsla(186, 50%, 45%, 0.3);
+    --shadow-glow: 0 0 40px hsla(186, 35%, 85%, 0.4);
+    --gradient-hero: linear-gradient(180deg, var(--teal-light) 0%, hsl(186, 40%, 90%) 100%);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--navy);
+    background: var(--gradient-hero);
+    min-height: 100vh;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--gradient-hero);
+    background-image: url('images/dental-clinic-bg.jpg');
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* ===== Circle Frame ===== */
+.circle-frame {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 6px solid var(--teal-medium);
+    box-shadow: var(--shadow-elegant), var(--shadow-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    animation: float 6s ease-in-out infinite;
+    margin-bottom: 2rem;
+}
+
+.implant-image {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+/* ===== Typography ===== */
+.headline {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.subheadline {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--coral);
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+/* ===== Book Button ===== */
+.book-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: var(--cream);
+    color: var(--navy);
+    border: 2px solid var(--teal-medium);
+    padding: 1rem 2.5rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: var(--shadow-elegant);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 2.5rem;
+}
+
+.book-btn:hover {
+    background: var(--teal-dark);
+    color: var(--white);
+    border-color: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px -10px hsla(186, 50%, 45%, 0.4);
+}
+
+.book-btn:active {
+    transform: translateY(0);
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.book-btn:hover .arrow-icon {
+    transform: translateX(4px);
+}
+
+/* ===== Contact Info ===== */
+.contact-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--navy);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.contact-item .icon {
+    color: var(--teal-dark);
+}
+
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: hsl(142, 70%, 45%);
+    color: var(--white);
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 4px 15px hsla(142, 70%, 45%, 0.4);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background: hsl(142, 70%, 38%);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px hsla(142, 70%, 45%, 0.5);
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+    .hero {
+        padding: 1.5rem;
+    }
+
+    .circle-frame {
+        width: 220px;
+        height: 220px;
+    }
+
+    .book-btn {
+        padding: 0.875rem 2rem;
+        font-size: 0.9rem;
+    }
+
+    .contact-info {
+        gap: 1rem;
+    }
+
+    .contact-item {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .circle-frame {
+        width: 180px;
+        height: 180px;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
